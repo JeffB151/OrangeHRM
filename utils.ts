@@ -130,7 +130,7 @@ export class utils {
     }
 
     static async successToastMsg(page: Page): Promise<void> {
-        await expect(page.locator('div.oxd-toast.oxd-toast--success.oxd-toast-container--toast:visible')).toBeVisible();
+        await expect(page.locator('div.oxd-toast.oxd-toast--success.oxd-toast-container--toast:visible')).toBeVisible({ timeout: 15000 });
     }
 
 

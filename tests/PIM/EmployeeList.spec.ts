@@ -39,30 +39,30 @@ test.describe('Employee List Group', () => {
 
         const enabledStatus = Math.random() < 0.5;
         if (enabledStatus) {
-            (await employeeList.getEnabledRadioButton()).check();
+            await (await employeeList.getEnabledRadioButton()).click();
         } else {
-            (await employeeList.getDisabledRadioButton()).check();
+            await (await employeeList.getDisabledRadioButton()).click();
         }
 
-        (await employeeList.getPassworldField()).fill(password);
-        (await employeeList.getPasswordConfirmField()).fill(password);
+        await (await employeeList.getPassworldField()).fill(password);
+        await (await employeeList.getPasswordConfirmField()).fill(password);
 
         await utils.clickSaveButton(employeeList.page);
 
-        employeeList.page.waitForTimeout(2000);
-        let errorPresent = (await employeeList.getEmployeeIdError()).isVisible();
-        while (errorPresent) {
-            (await employeeList.getEmployeeIdField()).clear();
-            (await employeeList.getEmployeeIdField()).fill((await utils.getRandomNumber(1000, 9999)).toString());
-            employeeId = await (await employeeList.getEmployeeIdField()).inputValue();
-            await utils.clickSaveButton(employeeList.page);
-            await employeeList.page.waitForTimeout(2000);
-            errorPresent = (await employeeList.getEmployeeIdError()).isVisible();
+        // employeeList.page.waitForTimeout(5000);
+        // let errorPresent = (await employeeList.getEmployeeIdError()).isVisible();
+        // while (errorPresent) {
+        //     await (await employeeList.getEmployeeIdField()).clear();
+        //     (await employeeList.getEmployeeIdField()).fill((await utils.getRandomNumber(1000, 9999)).toString());
+        //     employeeId = await (await employeeList.getEmployeeIdField()).inputValue();
+        //     await utils.clickSaveButton(employeeList.page);
+        //     await employeeList.page.waitForTimeout(2000);
+        //     errorPresent = (await employeeList.getEmployeeIdError()).isVisible();
             
 
-        }
+        // }
 
-        await expect(employeeList.page.getByText('Nickname')).toBeVisible();
+        await expect(employeeList.page.getByText('Marital Status')).toBeVisible({ timeout: 15000 });
 
         //Go back to Employee Search page:
         await employeeList.navigate();

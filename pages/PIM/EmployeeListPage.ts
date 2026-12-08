@@ -29,8 +29,8 @@ export class EmployeeListPage {
         this.employeeIdField = page.getByRole('textbox').nth(4)
         this.createLoginDetailsSlider = page.locator('.oxd-switch-input')
         this.userNameField = page.getByRole('textbox').nth(5)
-        this.enabledRadioButton = page.getByLabel('Enabled')
-        this.disabledRadioButton = page.getByLabel('Disabled')
+        this.enabledRadioButton = page.locator('.oxd-radio-wrapper').filter({ hasText: 'Enabled' })
+        this.disabledRadioButton = page.locator('.oxd-radio-wrapper').filter({ hasText: 'Disabled' })
         this.passwordField = page.locator('input[type="password"]').first()
         this.passwordConfirmField = page.locator('input[type="password"]').last()
         this.employeeIdSearchField = page.getByRole('textbox').nth(2);
